@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookverse</title>
+    <link rel="stylesheet" href="./output.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e;
+        }
+        .bg-gradient-purple {
+            background-image: linear-gradient(to right, #2c214c, #4c2c77);
+        }
+        .active-category {
+            background-color: #4a2c77;
+            border-left: 4px solid #8e2de2;
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, #2c214c, #4a2c77);
+        }
+        .heart-icon-stroke {
+            stroke: #ffffff;
+            stroke-width: 2;
+        }
+        .details-button {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+
+</head>
+<body class="text-white">
+
+    <header>
+        <nav class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex-shrink-0 text-white text-2xl font-bold">
+                        Bookverse
+                    </div>
+
+                    <div class="hidden md:flex space-x-6 text-white font-medium">
+                        <a href="#" class="hover:text-yellow-300 transition">Cetegories</a>
+                        <a href="readingLists.html" class="hover:text-yellow-300 transition">Reading Lists</a>
+                        <a href="#" class="hover:text-yellow-300 transition">Statistics</a>
+                        <a href="#" class="hover:text-yellow-300 transition">favorite</a>
+                    </div>
+
+                    <div class="hidden md:block">
+                        <a href="#" class="bg-white text-indigo-700 px-4 py-2 rounded-xl hover:bg-yellow-300 transition-all font-semibold">
+                            Get Started
+                        </a>
+                    </div>
+
+                    <div class="md:hidden">
+                        <button id="menu-toggle" class="text-white focus:outline-none text-2xl">
+                            ☰
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- categories -->
+      <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar -->
+        <div class="w-64 bg-gradient-purple h-full flex flex-col p-6 space-y-4">
+            <div class="flex items-center space-x-2 mb-8">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                   <a href="index.html">
+                   <span class="font-semibold text-lg hover:text-yellow-300 transition">Back</span>
+                   </a>
+
+            </div>
+            
+            <h2 class="text-2xl font-medium mb-4">Categories</h2>
+            
+            <ul class="space-y-2">
+                <li class="p-3 pl-6 rounded-l-lg transition-colors duration-200 hover:bg-purple-700 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <img src="./assets/icons/coding (1).png" alt="" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1-1v2h-1l-1 1H4a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v6" />
+                        <span> Programming</span>
+                    </div>
+                </li>
+                 <li class="p-3 pl-6 rounded-l-lg transition-colors duration-200 hover:bg-purple-700 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <img src="./assets/icons/graphic-designer.png" alt="" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1-1v2h-1l-1 1H4a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v6" />
+                        <span> Design</span>
+                    </div>
+                </li>
+                <li class="p-3 pl-6 rounded-l-lg transition-colors duration-200 hover:bg-purple-700 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <img src="./assets/icons/online-analytical.png" alt="" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1-1v2h-1l-1 1H4a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v6" />
+                        <span> Business</span>
+                    </div>
+                </li>
+                <li class="p-3 pl-6 rounded-l-lg transition-colors duration-200 hover:bg-purple-700 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <img src="./assets/icons/atom.png" alt="" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1-1v2h-1l-1 1H4a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v6" />
+                        <span> Science</span>
+                    </div>
+                </li>
+                <li class="p-3 pl-6 rounded-l-lg transition-colors duration-200 hover:bg-purple-700 cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <img src="./assets/icons/game-console.png" alt="" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1-1v2h-1l-1 1H4a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v6" />
+                        <span> Gaming</span>
+                    </div>
+                </li>
+                
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto bg-gray-900 p-6">
+            
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold">Book Categories</h1>
+                <div class="flex items-center space-x-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span>Favorites (0)</span>
+                </div>
+            </div>
+                 
+            <div class="bg-gray-900 py-20">
+        <div class="container mx-auto px-4">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-800 to-indigo-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="relative overflow-hidden w-full max-w-[200px] h-[260px] flex items-center justify-center mb-4">
+                        <img src="/src/assets/images/harryPotter.jpg" alt="Harry Potter Book Cover" class="object-cover w-full h-full rounded-md shadow-md">
+                        <div class="absolute inset-0 bg-black opacity-40 rounded-md"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="harryPotter.html">
+                             <button class="bg-white text-gray-900 py-2 px-6 rounded-full font-bold hover:bg-gray-300 transition-colors">
+                              View Product
+                             </button>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mt-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-blue-400">Harry Potter and the Sorcerer's Stone</h3>
+                    <p class="text-gray-200 text-base mt-2 flex-grow">The first installment in the beloved fantasy series follows Harry Potter, an orphan who discovers he is a wizard on his eleventh birthday and is invited to attend Hogwarts School of Witchcraft and Wizardry.</p>
+                    <div class="flex items-center justify-between mt-4 w-full">
+                        <span class="text-white font-bold text-xl">$12.99</span>
+                        <button class="bg-purple-600 text-white py-2 px-4 rounded-full font-bold hover:bg-purple-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-800 to-indigo-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="relative overflow-hidden w-full max-w-[200px] h-[260px] flex items-center justify-center mb-4">
+                        <img src="/src/assets/images/kidBook.jpg" alt="Harry Potter Book Cover" class="object-cover w-full h-full rounded-md shadow-md">
+                        <div class="absolute inset-0 bg-black opacity-40 rounded-md"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="kidBook.html">
+                               <button class="bg-white text-gray-900 py-2 px-6 rounded-full font-bold hover:bg-gray-300 transition-colors">View Product</button>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mt-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-blue-400">General Knowledge Book for Kids</h3>
+                    <p class="text-gray-200 text-base mt-2 flex-grow">This book is filled with over 500 multiple-choice questions designed to help children learn and test their general knowledge on a variety of subjects.</p>
+                    <div class="flex items-center justify-between mt-4 w-full">
+                        <span class="text-white font-bold text-xl">$14.50</span>
+                        <button class="bg-purple-600 text-white py-2 px-4 rounded-full font-bold hover:bg-purple-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-800 to-indigo-800 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="relative overflow-hidden w-full max-w-[200px] h-[260px] flex items-center justify-center mb-4">
+                        <img src="/src/assets/images/cleanCode.jpg" alt="Harry Potter Book Cover" class="object-cover w-full h-full rounded-md shadow-md">
+                        <div class="absolute inset-0 bg-black opacity-40 rounded-md"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="bg-white text-gray-900 py-2 px-6 rounded-full font-bold hover:bg-gray-300 transition-colors">View Product</button>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mt-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-blue-400">Clean Code</h3>
+                    <p class="text-gray-200 text-base mt-2 flex-grow">"Clean Code" by Robert C. Martin. A handbook on the principles of writing code that is clean, readable, and easy to maintain. It provides practical advice and examples for software craftsmanship.</p>
+                    <div class="flex items-center justify-between mt-4 w-full">
+                        <span class="text-white font-bold text-xl">$16.00</span>
+                        <button class="bg-purple-600 text-white py-2 px-4 rounded-full font-bold hover:bg-purple-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+            
+                </div>
+            </div>
+        </div>
+    </div>
+       
+     <br>
+     <br>
+
+
+    <footer class="relative bg-gradient-to-r from-indigo-900 via-purple-900 to-blue-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\"52\" height=\"26\" viewBox=\"0 0 52 26\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%239C92AC\" fill-opacity=\"0.2\"%3E%3Cpath d=\"M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z\" /%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-screen opacity-20 filter blur-3xl"></div>
+        <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-indigo-600 rounded-full mix-blend-screen opacity-20 filter blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 py-12">
+                <div class="space-y-4 relative z-10">
+                    <h3 class="text-lg font-bold uppercase bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">About us</h3>
+                    <p class="text-gray-200">Bookverse is your digital sanctuary for stories, knowledge, and imagination. We are a community-driven platform dedicated to connecting readers with the books they'll love and authors with the audiences they deserve..</p>
+                </div>
+
+                <div class="relative z-10">
+                    <h3 class="text-lg font-bold uppercase mb-4 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                            <span class="bg-gradient-to-r from-pink-500 to-purple-500 w-1 h-4 mr-2 transition-all group-hover:w-2"></span>
+                            Home
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                            <span class="bg-gradient-to-r from-pink-500 to-purple-500 w-1 h-4 mr-2 transition-all group-hover:w-2"></span>
+                            Services
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                            <span class="bg-gradient-to-r from-pink-500 to-purple-500 w-1 h-4 mr-2 transition-all group-hover:w-2"></span>
+                            About us
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center group">
+                            <span class="bg-gradient-to-r from-pink-500 to-purple-500 w-1 h-4 mr-2 transition-all group-hover:w-2"></span>
+                            Contact
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="relative z-10">
+                    <h3 class="text-lg font-bold uppercase mb-4 bg-gradient-to-r from-yellow-400 to-red-400 bg-clip-text text-transparent">Contact</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center hover:text-white transition-colors">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            bookverse@gmail.com
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative z-10">
+                    <h3 class="text-lg font-bold uppercase mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Follow us</h3>
+                    <div class="flex space-x-6">
+                        <a href="#" class="p-2 bg-white/10 rounded-full backdrop-blur-sm hover:bg-white/20 transition-all">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 py-6 relative z-10">
+                <p class="text-center text-sm text-gray-300">&copy; 2025 Company</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

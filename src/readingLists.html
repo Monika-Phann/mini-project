@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Lists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-gradient-custom {
+            background-image: linear-gradient(135deg, #4c2d7f, #823abf, #4d339d);
+        }
+        .card-gradient-active {
+            background-image: linear-gradient(90deg, #9a4cff, #ff337e);
+        }
+    </style>
+</head>
+<body class="bg-gradient-custom text-white min-h-screen flex flex-col p-4 md:p-8">
+    
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between mb-8">
+        <a href="#" class="flex items-center text-white text-xl md:text-2xl font-semibold opacity-80 hover:opacity-100 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 mr-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            <a href="categories.html" class="text-xl hover:text-yellow-300 transition">Back</a>
+        </a>
+        <h1 class="text-2xl md:text-3xl font-bold">Reading Lists</h1>
+        <button class="bg-purple-600 hover:bg-purple-700 transition-colors text-white py-2 px-4 md:py-3 md:px-6 rounded-full flex items-center font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            New List
+        </button>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-8 flex-1">
+        <!-- Left Panel: My Lists -->
+        <div class="col-span-1 bg-purple-900/40 p-6 rounded-2xl flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-semibold mb-2">My Lists</h2>
+            
+            <!-- List Item: Currently Reading -->
+            <div id="currentlyReading" data-list="currentlyReading" class="list-item p-4 rounded-xl shadow-lg transition-transform duration-300 card-gradient-active scale-105 cursor-pointer">
+                <h3 class="font-bold text-lg">Currently Reading</h3>
+                <p class="text-sm opacity-80">0 books</p>
+            </div>
+            
+            <!-- List Item: Want to Read -->
+            <div id="wantToRead" data-list="wantToRead" class="list-item p-4 rounded-xl bg-purple-800/60 hover:bg-purple-800/80 transition-colors cursor-pointer">
+                <h3 class="font-medium text-lg">Want to Read</h3>
+                <p class="text-sm opacity-80">0 books</p>
+            </div>
+            
+            <!-- List Item: Completed -->
+            <div id="completed" data-list="completed" class="list-item p-4 rounded-xl bg-purple-800/60 hover:bg-purple-800/80 transition-colors cursor-pointer">
+                <h3 class="font-medium text-lg">Completed</h3>
+                <p class="text-sm opacity-80">0 books</p>
+            </div>
+        </div>
+
+        <!-- Right Panel: Currently Reading Details -->
+        <div id="contentPanel" class="col-span-1 md:col-span-2 bg-purple-900/40 p-6 rounded-2xl flex flex-col justify-center items-center">
+            
+            <div class="flex flex-col items-center text-center max-w-lg mx-auto">
+                <div class="relative w-24 h-24 mb-6">
+                    <!-- Icon: Stacked Books -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 absolute top-0 left-0 text-fuchsia-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M4 19.5V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v15.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19.5zM12 12a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 absolute top-2 right-0 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M4 19.5V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v15.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19.5zM12 12a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 absolute bottom-0 left-8 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M4 19.5V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v15.5a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19.5zM12 12a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1z" />
+                    </svg>
+                </div>
+                
+                <h2 id="panelTitle" class="text-2xl md:text-3xl font-bold mb-2">Currently Reading</h2>
+                <p id="panelSubtitle" class="text-lg opacity-80 mb-6">Start adding books to track your reading progress</p>
+                <button class="bg-fuchsia-600 hover:bg-fuchsia-700 transition-colors text-white py-3 px-8 rounded-full font-medium shadow-xl">
+                   <a href="categories.html"> Browse Books</a>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get all list items
+        const listItems = document.querySelectorAll('.list-item');
+        const contentPanel = document.getElementById('contentPanel');
+        const panelTitle = document.getElementById('panelTitle');
+        const panelSubtitle = document.getElementById('panelSubtitle');
+
+        // Add click event listener to each list item
+        listItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active classes from all items
+                listItems.forEach(i => {
+                    i.classList.remove('card-gradient-active', 'scale-105');
+                    i.classList.add('bg-purple-800/60');
+                });
+
+                // Add active classes to the clicked item
+                item.classList.add('card-gradient-active', 'scale-105');
+                item.classList.remove('bg-purple-800/60');
+
+                // Update the content based on the data-list attribute
+                const listName = item.dataset.list;
+                
+                switch (listName) {
+                    case 'currentlyReading':
+                        panelTitle.textContent = 'Currently Reading';
+                        panelSubtitle.textContent = 'Books I\'m actively reading';
+                        break;
+                    case 'wantToRead':
+                        panelTitle.textContent = 'Want to Read';
+                        panelSubtitle.textContent = 'Books on my wishlist to read';
+                        break;
+                    case 'completed':
+                        panelTitle.textContent = 'Completed';
+                        panelSubtitle.textContent = 'Books I have finished reading';
+                        break;
+                    default:
+                        break;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
